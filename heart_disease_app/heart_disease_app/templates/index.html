@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% block title %}Index - HeartCare AI{% endblock %}
+{% block extra_css %}
+<style>
+    .page-header { background: linear-gradient(135deg, #457b9d, #1d3557); color: white; padding: 60px 0 40px; border-radius: 0 0 40px 40px; margin-bottom: 40px; }
+    .info-card { background: white; border-radius: 16px; padding: 28px; border-left: 5px solid #e63946; margin-bottom: 20px; transition: all 0.3s; }
+    .info-card:hover { transform: translateX(6px); box-shadow: 0 8px 24px rgba(230,57,70,0.15); }
+    .feature-badge { background: linear-gradient(135deg,#e63946,#c1121f); color: white; border-radius: 50%; width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; margin-right: 12px; }
+    .table-custom th { background: linear-gradient(135deg,#e63946,#c1121f); color: white; }
+    .table-custom td, .table-custom th { padding: 12px 18px; }
+    .table-custom tr:hover { background: #fff5f5; }
+</style>
+{% endblock %}
+{% block content %}
+<div class="page-header text-center">
+    <div class="container">
+        <i class="fas fa-list-alt fa-3x mb-3"></i>
+        <h1 class="fw-bold">Project Index</h1>
+        <p class="opacity-90">Overview of HeartCare AI — Features, Dataset, and Technology Stack</p>
+    </div>
+</div>
+<div class="container">
+    <div class="row">
+        <div class="col-lg-6">
+            <h4 class="fw-bold mb-4" style="color:#e63946;"><i class="fas fa-database me-2"></i>Dataset Features</h4>
+            <div class="info-card">
+                <span class="feature-badge">1</span><strong>Age</strong> — Patient age in years
+            </div>
+            <div class="info-card">
+                <span class="feature-badge">2</span><strong>Sex</strong> — Male / Female
+            </div>
+            <div class="info-card">
+                <span class="feature-badge">3</span><strong>Chest Pain Type</strong> — 4 categories
+            </div>
+            <div class="info-card">
+                <span class="feature-badge">4</span><strong>Resting Blood Pressure</strong> — mmHg
+            </div>
+            <div class="info-card">
+                <span class="feature-badge">5</span><strong>Cholesterol</strong> — mg/dl
+            </div>
+            <div class="info-card">
+                <span class="feature-badge">6</span><strong>Fasting Blood Sugar</strong> — > or < 120 mg/ml
+            </div>
+            <div class="info-card">
+                <span class="feature-badge">7</span><strong>Resting ECG</strong> — 3 categories
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <h4 class="fw-bold mb-4" style="color:#e63946;"><i class="fas fa-cogs me-2"></i>More Features</h4>
+            <div class="info-card">
+                <span class="feature-badge">8</span><strong>Max Heart Rate</strong> — Achieved maximum
+            </div>
+            <div class="info-card">
+                <span class="feature-badge">9</span><strong>Exercise Induced Angina</strong> — Yes / No
+            </div>
+            <div class="info-card">
+                <span class="feature-badge">10</span><strong>Oldpeak</strong> — ST depression value
+            </div>
+            <div class="info-card">
+                <span class="feature-badge">11</span><strong>Slope</strong> — Peak exercise ST slope
+            </div>
+            <div class="info-card">
+                <span class="feature-badge">12</span><strong>Vessels Colored</strong> — Fluoroscopy count
+            </div>
+            <div class="info-card">
+                <span class="feature-badge">13</span><strong>Thalassemia</strong> — Blood disorder type
+            </div>
+        </div>
+    </div>
+
+    <div class="card mt-5 p-4">
+        <h4 class="fw-bold mb-4" style="color:#1d3557;"><i class="fas fa-layer-group me-2 text-danger"></i>Technology Stack</h4>
+        <div class="table-responsive">
+            <table class="table table-bordered table-custom text-center">
+                <thead>
+                    <tr><th>Category</th><th>Technology</th><th>Purpose</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Backend</td><td><strong>Python Flask</strong></td><td>Web framework & routing</td></tr>
+                    <tr><td>ML Algorithm</td><td><strong>Logistic Regression</strong></td><td>Heart disease prediction</td></tr>
+                    <tr><td>Data Processing</td><td><strong>Pandas, NumPy, Scikit-learn</strong></td><td>Feature engineering & scaling</td></tr>
+                    <tr><td>Frontend</td><td><strong>HTML5, Bootstrap 5</strong></td><td>Responsive UI design</td></tr>
+                    <tr><td>Accuracy</td><td><strong>79.51%</strong></td><td>Test set performance</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="row mt-4 mb-4">
+        <div class="col-md-6 mb-3">
+            <div class="card p-4 text-center" style="border-top:4px solid #e63946;">
+                <i class="fas fa-route fa-2x text-danger mb-3"></i>
+                <h5 class="fw-bold">App Routes</h5>
+                <ul class="list-unstyled text-start mt-3">
+                    <li><code>/</code> → Home page</li>
+                    <li><code>/index</code> → This page</li>
+                    <li><code>/about</code> → About page</li>
+                    <li><code>/register</code> → Sign up</li>
+                    <li><code>/login</code> → Sign in</li>
+                    <li><code>/predict</code> → Prediction tool</li>
+                    <li><code>/logout</code> → Sign out</li>
+                </ul>
+            </div>
+        </div>
+        <div class="col-md-6 mb-3">
+            <div class="card p-4 text-center" style="border-top:4px solid #457b9d;">
+                <i class="fas fa-chart-pie fa-2x text-primary mb-3"></i>
+                <h5 class="fw-bold">Model Info</h5>
+                <ul class="list-unstyled text-start mt-3">
+                    <li>📊 <strong>Dataset:</strong> 1025 records</li>
+                    <li>🔬 <strong>Algorithm:</strong> Logistic Regression</li>
+                    <li>✅ <strong>Accuracy:</strong> 79.51%</li>
+                    <li>📈 <strong>Train/Test:</strong> 80% / 20%</li>
+                    <li>⚙️ <strong>Scaling:</strong> StandardScaler</li>
+                    <li>🏷️ <strong>Encoding:</strong> LabelEncoder</li>
+                    <li>🎯 <strong>Output:</strong> Disease / No Disease</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% block title %}About - HeartCare AI{% endblock %}
+{% block extra_css %}
+<style>
+    .page-header { background: linear-gradient(135deg, #e63946, #457b9d); color: white; padding: 70px 0 50px; border-radius: 0 0 40px 40px; margin-bottom: 40px; }
+    .team-card { background: white; border-radius: 20px; padding: 36px 24px; text-align: center; border-top: 4px solid #e63946; transition: all 0.3s; }
+    .team-card:hover { transform: translateY(-8px); box-shadow: 0 16px 40px rgba(230,57,70,0.18); }
+    .avatar { width: 90px; height: 90px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; margin: 0 auto 16px; }
+    .timeline { border-left: 3px solid #e63946; padding-left: 24px; }
+    .timeline-item { margin-bottom: 28px; position: relative; }
+    .timeline-item::before { content:''; position:absolute; left:-32px; top:6px; width:16px; height:16px; border-radius:50%; background:#e63946; border:3px solid white; box-shadow:0 0 0 3px #e63946; }
+    .mission-box { background: linear-gradient(135deg,#fff5f5,#f0f8ff); border-radius: 20px; padding: 40px; border: 2px solid rgba(230,57,70,0.15); }
+</style>
+{% endblock %}
+{% block content %}
+<div class="page-header text-center">
+    <div class="container">
+        <i class="fas fa-users fa-3x mb-3"></i>
+        <h1 class="fw-bold">About HeartCare AI</h1>
+        <p class="opacity-90">Our mission, technology, and the team behind this project</p>
+    </div>
+</div>
+<div class="container">
+    <div class="mission-box mb-5 text-center">
+        <i class="fas fa-heart fa-3x text-danger mb-3"></i>
+        <h3 class="fw-bold" style="color:#1d3557;">Our Mission</h3>
+        <p class="lead text-muted mt-3">HeartCare AI aims to make heart disease risk assessment accessible to everyone using the power of machine learning. Early detection saves lives — our tool helps users understand their cardiovascular health risk in seconds.</p>
+    </div>
+
+    <div class="row mb-5">
+        <div class="col-md-4 mb-4">
+            <div class="team-card h-100">
+                <div class="avatar" style="background:linear-gradient(135deg,#ffe0e3,#ffb3ba);">👨‍⚕️</div>
+                <h5 class="fw-bold">Medical Insight</h5>
+                <p class="text-muted">Built with real clinical features used by cardiologists for heart disease diagnosis.</p>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="team-card h-100">
+                <div class="avatar" style="background:linear-gradient(135deg,#e0f0ff,#b3d9ff);">🤖</div>
+                <h5 class="fw-bold">ML Engineering</h5>
+                <p class="text-muted">Logistic Regression model trained and validated on 1025 patient records with 79.51% accuracy.</p>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="team-card h-100">
+                <div class="avatar" style="background:linear-gradient(135deg,#e0ffe0,#b3ffb3);">💻</div>
+                <h5 class="fw-bold">Web Development</h5>
+                <p class="text-muted">Full-stack Flask application with beautiful, responsive UI built with Bootstrap 5.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-5">
+        <div class="col-lg-6 mb-4">
+            <div class="card p-4 h-100">
+                <h4 class="fw-bold mb-4" style="color:#e63946;"><i class="fas fa-code-branch me-2"></i>Development Journey</h4>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <h6 class="fw-bold">Data Collection & Cleaning</h6>
+                        <p class="text-muted small">Collected 1025 patient records with 13 clinical features including age, cholesterol, ECG results, and more.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h6 class="fw-bold">Feature Engineering</h6>
+                        <p class="text-muted small">Applied Label Encoding for categorical variables and StandardScaler for numerical normalization.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h6 class="fw-bold">Model Training</h6>
+                        <p class="text-muted small">Trained Logistic Regression with 80/20 train-test split achieving 79.51% test accuracy.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h6 class="fw-bold">Web App Deployment</h6>
+                        <p class="text-muted small">Built Flask web application with user authentication, prediction UI, and result visualization.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6 mb-4">
+            <div class="card p-4 h-100">
+                <h4 class="fw-bold mb-4" style="color:#457b9d;"><i class="fas fa-exclamation-triangle me-2"></i>Important Disclaimer</h4>
+                <div class="alert alert-warning">
+                    <i class="fas fa-info-circle me-2"></i>
+                    <strong>Medical Disclaimer</strong>
+                </div>
+                <p class="text-muted">This application is built for <strong>educational and research purposes only</strong>. The predictions made by this AI model:</p>
+                <ul class="text-muted">
+                    <li>Should NOT replace professional medical diagnosis</li>
+                    <li>Are based on statistical patterns in historical data</li>
+                    <li>May not account for all individual health factors</li>
+                    <li>Should always be verified by a qualified cardiologist</li>
+                </ul>
+                <p class="text-danger fw-bold"><i class="fas fa-hospital me-2"></i>Always consult a doctor for medical decisions!</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="card p-5 mb-5 text-center" style="background:linear-gradient(135deg,#e63946,#457b9d);color:white;">
+        <h4 class="fw-bold mb-3">❤️ Heart Disease Statistics</h4>
+        <div class="row">
+            <div class="col-md-4 mb-3">
+                <div class="h2 fw-black">17.9M</div>
+                <p class="opacity-90">deaths per year globally</p>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="h2 fw-black">32%</div>
+                <p class="opacity-90">of all global deaths</p>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="h2 fw-black">80%</div>
+                <p class="opacity-90">are preventable with early detection</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

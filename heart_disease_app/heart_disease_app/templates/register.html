@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Register - HeartCare AI{% endblock %}
+{% block extra_css %}
+<style>
+    .auth-wrapper { min-height: 85vh; display: flex; align-items: center; justify-content: center; }
+    .auth-card { background: white; border-radius: 24px; padding: 48px 40px; width: 100%; max-width: 480px; box-shadow: 0 20px 60px rgba(230,57,70,0.15); }
+    .auth-icon { width: 80px; height: 80px; border-radius: 50%; background: linear-gradient(135deg,#e63946,#c1121f); display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 2rem; color: white; }
+    .form-control { border-radius: 12px; padding: 12px 16px; border: 2px solid #eee; transition: all 0.3s; }
+    .form-control:focus { border-color: #e63946; box-shadow: 0 0 0 3px rgba(230,57,70,0.15); }
+    .input-group-text { border-radius: 12px 0 0 12px; background: #fff5f5; border: 2px solid #eee; border-right: none; color: #e63946; }
+    .input-group .form-control { border-radius: 0 12px 12px 0; border-left: none; }
+    .btn-register { width: 100%; background: linear-gradient(135deg,#e63946,#c1121f); border: none; border-radius: 12px; padding: 14px; font-size: 1.05rem; font-weight: 700; color: white; transition: all 0.3s; }
+    .btn-register:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(230,57,70,0.4); }
+</style>
+{% endblock %}
+{% block content %}
+<div class="auth-wrapper">
+    <div class="auth-card">
+        <div class="auth-icon"><i class="fas fa-user-plus"></i></div>
+        <h3 class="text-center fw-bold mb-1" style="color:#1d3557;">Create Account</h3>
+        <p class="text-center text-muted mb-4">Join HeartCare AI for free</p>
+        <form method="POST">
+            <div class="mb-3">
+                <label class="form-label fw-semibold text-muted">Username</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="fas fa-user"></i></span>
+                    <input type="text" class="form-control" name="username" placeholder="Choose a username" required>
+                </div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label fw-semibold text-muted">Email Address</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+                    <input type="email" class="form-control" name="email" placeholder="Enter your email" required>
+                </div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label fw-semibold text-muted">Password</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                    <input type="password" class="form-control" name="password" placeholder="Create password" required>
+                </div>
+            </div>
+            <div class="mb-4">
+                <label class="form-label fw-semibold text-muted">Confirm Password</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                    <input type="password" class="form-control" name="confirm_password" placeholder="Confirm your password" required>
+                </div>
+            </div>
+            <button type="submit" class="btn-register"><i class="fas fa-user-plus me-2"></i>Register Now</button>
+        </form>
+        <p class="text-center mt-4 text-muted">Already have an account? <a href="/login" class="text-danger fw-bold">Login here</a></p>
+    </div>
+</div>
+{% endblock %}
